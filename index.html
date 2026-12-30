@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Գրագետ Վարորդ</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0f172a;color:#fff;text-align:center;padding:20px}
+.box{max-width:420px;margin:auto}
+.logo{font-size:64px}
+button{display:block;width:100%;margin:10px 0;padding:14px;font-size:16px;border:0;border-radius:12px;background:#1e293b;color:#fff}
+.ok{background:#16a34a}
+.no{background:#dc2626}
+#next{background:#2563eb}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo">🚗</div>
+  <h1>Գրագետ Վարորդ</h1>
+  <h3 id="q"></h3>
+  <div id="a"></div>
+  <button id="next" hidden>Հաջորդը</button>
+</div>
+<script>
+const tests=[
+ {q:"Ի՞նչ է նշանակում լուսացույցի կարմիր ազդանշանը",a:["Կանգնել","Անցնել","Արագացնել"],c:0},
+ {q:"Ե՞րբ պետք է ամրագոտի կապել",a:["Միայն մայրուղում","Միշտ՝ երթևեկելիս","Միայն գիշերը"],c:1},
+ {q:"Կարելի՞ է վարելիս հեռախոսը ձեռքում պահած խոսել",a:["Այո","Միայն կարճ","Ոչ"],c:2}
+];
+let i=0,score=0;
+const q=document.getElementById("q"),a=document.getElementById("a"),next=document.getElementById("next");
+function show(){
+  next.hidden=true;
+  a.innerHTML="";
+  if(i===tests.length){
+    q.textContent="Արդյունք՝ "+score+" / "+tests.length;
+    next.hidden=false;
+    next.textContent="Նորից սկսել";
+    return;
+  }
+  next.textContent="Հաջորդը";
+  q.textContent=tests[i].q;
+  tests[i].a.forEach((text,n)=>{
+    const b=document.createElement("button");
+    b.textContent=text;
+    b.onclick=()=>{
+      const all=a.querySelectorAll("button");
+      all.forEach(x=>x.disabled=true);
+      all[tests[i].c].className="ok";
+      if(n===tests[i].c) score++; else b.className="no";
+      next.hidden=false;
+    };
+    a.appendChild(b);
+  });
+}
+next.onclick=()=>{
+  if(i===tests.length){i=0;score=0}else{i++}
+  show();
+};
+show();
+</script>
+</body>
+</html>
